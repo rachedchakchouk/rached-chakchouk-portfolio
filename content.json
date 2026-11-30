@@ -7,13 +7,13 @@
   },
   "now": {
    "role": {
-    "fr": "Ingénieur Full Stack chez",
-    "en": "Full Stack Engineer at"
+    "fr": "Disponible immédiatement :",
+    "en": "Available now:"
    },
-   "company": "Axeane",
+   "company": "Full Stack Java / Angular",
    "desc": {
-    "fr": "Axeane Novia · application SaaS de facturation et de gestion de stock, conforme à la fiscalité tunisienne",
-    "en": "Axeane Novia · SaaS invoicing and stock management application, compliant with Tunisian tax rules"
+    "fr": "Ouvert aux postes en Tunisie, en France, au Luxembourg et en Europe (relocalisation possible)",
+    "en": "Open to roles in Tunisia, France, Luxembourg and across Europe (open to relocation)"
    }
   },
   "stats": [
@@ -349,10 +349,10 @@
    "logoText": "AX",
    "logoImg": "",
    "when": {
-    "fr": "Fév. 2026 – aujourd'hui",
-    "en": "Feb 2026 – present"
+    "fr": "Fév. 2026 – nov. 2026",
+    "en": "Feb 2026 – Nov 2026"
    },
-   "current": true,
+   "current": false,
    "context": {
     "fr": "Axeane Novia – application SaaS de facturation et de gestion de stock (devis, bons de livraison, factures, avoirs, règlements)",
     "en": "Axeane Novia – SaaS invoicing and stock management application (quotes, delivery notes, invoices, credit notes, payments)"
@@ -1519,8 +1519,8 @@
     "name": "Axeane",
     "url": "https://axeane.com",
     "when": {
-     "fr": "Fév. 2026 – aujourd’hui",
-     "en": "Feb 2026 – present"
+     "fr": "Fév. 2026 – nov. 2026",
+     "en": "Feb 2026 – Nov 2026"
     }
    },
    "desc": {
