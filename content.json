@@ -679,10 +679,6 @@
     {
      "label": "Démo en ligne",
      "url": "https://numida-demo.onrender.com"
-    },
-    {
-     "label": "Code source",
-     "url": "https://github.com/rachedchakchouk/numida"
     }
    ]
   },
@@ -766,8 +762,8 @@
    ],
    "links": [
     {
-     "label": "Code source",
-     "url": "https://github.com/rachedchakchouk/jirani"
+     "label": "Démo en ligne",
+     "url": "https://jirani-demo.onrender.com"
     }
    ]
   },
@@ -856,10 +852,6 @@
     {
      "label": "Démo en ligne",
      "url": "https://omori-demo.onrender.com"
-    },
-    {
-     "label": "Code source",
-     "url": "https://github.com/rachedchakchouk/Omori"
     }
    ]
   },
@@ -1101,12 +1093,7 @@
     "GitHub API",
     "GitHub Actions"
    ],
-   "links": [
-    {
-     "label": "Code source",
-     "url": "https://github.com/rachedchakchouk/gitdock"
-    }
-   ]
+   "links": []
   },
   {
    "id": "portier",
@@ -1187,12 +1174,7 @@
     "electron-builder",
     "GitHub Actions"
    ],
-   "links": [
-    {
-     "label": "Code source",
-     "url": "https://github.com/rachedchakchouk/Portier"
-    }
-   ]
+   "links": []
   },
   {
    "id": "jobradar",
@@ -1431,7 +1413,12 @@
     "Docker",
     "GitHub Actions"
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Démo en ligne",
+     "url": "https://karhabti-demo.onrender.com"
+    }
+   ]
   },
   {
    "id": "eyecontact",
@@ -1509,7 +1496,12 @@
     "Capacitor",
     "Docker"
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Démo en ligne",
+     "url": "https://eyecontact-demo.onrender.com"
+    }
+   ]
   },
   {
    "id": "analytics",
