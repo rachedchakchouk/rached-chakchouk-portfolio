@@ -91,13 +91,6 @@
     if (window.__heroProjects) window.__heroProjects();
   }
   renderContent();
-  // photo publiée depuis le tableau de bord ; copie du dépôt si elle est indisponible
-  var ph = document.querySelector('.t-photo img');
-  if (ph) {
-    var phFallback = function () { if (ph.getAttribute('src') !== '/photo.jpg') ph.src = '/photo.jpg'; };
-    ph.addEventListener('error', phFallback);
-    if (ph.complete && !ph.naturalWidth) phFallback();
-  }
   if (PROD) {
     document.querySelectorAll('a.btn-pdf').forEach(function (a) { a.href = a.getAttribute('data-l') === 'en' ? '/media/cv-en.pdf' : '/media/cv-fr.pdf'; });
     fetch('/api/content', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {

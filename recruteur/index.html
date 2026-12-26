@@ -116,7 +116,7 @@ body.past-hero .bar-cv:not([hidden]) { display: inline-flex; }
 .win-a { width: 640px; left: 90px; top: 46px; }
 .win-b { width: 600px; left: 190px; top: 238px; }
 .t-photo { position: absolute; left: -14px; bottom: 0; width: 248px; margin: 0; border-radius: 12px; overflow: hidden; background: var(--sun); box-shadow: 0 30px 60px -20px rgba(4, 10, 50, .7); }
-.t-photo img { display: block; width: 100%; height: 282px; object-fit: cover; object-position: 50% 22%; background: #dfe4f7; }
+.t-photo img { display: block; width: 100%; height: 282px; object-fit: cover; object-position: 50% 30%; background: #dfe4f7; }
 .avail { font-weight: 700; color: var(--ink); }
 .t-photo .avail { display: block; font-size: 17px; line-height: 1.2; padding: 12px 14px 13px; text-align: center; }
 .h-name .avail { display: none; }
@@ -553,6 +553,9 @@ h3 { font-size: 21px; font-weight: 700; }
 .mini { background: #fff; color: var(--ink); border-radius: 8px; font-size: 14.5px; min-height: 38px; }
 .cform input, .cform textarea { border-radius: 8px; font-size: 17px; }
 .cform input:focus, .cform textarea:focus { border-color: var(--sun); }
+.c-main { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px; }
+.c-photo { width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: 50% 20%; border-radius: 12px; }
+@media (max-width: 860px) { .c-main { grid-template-columns: minmax(0, 1fr); } .c-photo { height: 340px; min-height: 0; object-position: 50% 12%; } }
 footer { font-size: 15px; }
 .f-res { justify-content: flex-start !important; gap: 8px 32px !important; padding-bottom: 18px; }
 @media (max-width: 980px) {
@@ -622,7 +625,7 @@ footer { font-size: 15px; }
       </div>
       <button class="win win-a" type="button" data-proj="omori"><b><span data-l="fr">Omori, gestion locative</span><span data-l="en">Omori, rental management</span></b><img src="/projects/omori-1.webp" width="1200" height="744" alt=""></button>
       <button class="win win-b" type="button" data-proj="pfe"><b><span data-l="fr">CollaboratorBook, plateforme RH</span><span data-l="en">CollaboratorBook, HR platform</span></b><img src="/projects/collaboratorbook-1.webp" width="1200" height="744" alt="" fetchpriority="high"></button>
-      <figure class="t-photo"><img src="/media/photo" width="560" height="560" alt="Rached Chakchouk" fetchpriority="high"><figcaption class="avail" data-avail><span data-l="fr">Disponible immédiatement</span><span data-l="en">Available now</span></figcaption></figure>
+      <figure class="t-photo"><img src="/recruteur/portrait.webp" width="640" height="853" alt="Rached Chakchouk" fetchpriority="high"><figcaption class="avail" data-avail><span data-l="fr">Disponible immédiatement</span><span data-l="en">Available now</span></figcaption></figure>
     </div>
   </div>
 </div>
@@ -711,6 +714,8 @@ footer { font-size: 15px; }
         <p data-l="en">Hiring for a Java / Angular / Spring Boot role? Send me an e-mail or connect on LinkedIn.</p>
       </div>
 
+    <div class="c-main">
+    <img class="c-photo" src="/recruteur/bureau.webp" width="864" height="1152" alt="Rached Chakchouk" loading="lazy">
     <form class="cform" id="contactForm" name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="_gotcha" novalidate>
       <input type="hidden" name="form-name" value="contact">
       <div class="frow">
@@ -728,6 +733,7 @@ footer { font-size: 15px; }
       <button class="send" type="submit"><span data-l="fr">Envoyer le message</span><span data-l="en">Send message</span></button>
       <div class="status" id="cf-status" role="status" aria-live="polite"></div>
     </form>
+    </div>
     <div class="contact-grid">
       <div class="ccard">
         <span class="lbl"><i class="ti i-mail" aria-hidden="true"></i>E-mail</span>
