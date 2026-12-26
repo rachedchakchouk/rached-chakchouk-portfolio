@@ -302,6 +302,7 @@
   var grid = document.getElementById('projectGrid');
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bi(o) { o = o || {}; return '<span data-l="fr">' + esc(o.fr || '') + '</span><span data-l="en">' + esc(o.en || o.fr || '') + '</span>'; }
+  function demoOf(p) { return (p.links || []).filter(function (l) { return /^(démo|demo|live)/i.test(l.label || ''); })[0]; }
   var curFilter = 'all';
   function applyFilter() { grid.querySelectorAll('.pcard').forEach(function (card) { card.hidden = !(curFilter === 'all' || card.getAttribute('data-cats').split(' ').indexOf(curFilter) > -1); }); limit(); fillRow(); showCount(); }
   /* Les premiers projets seulement ; un bouton affiche les autres */
@@ -398,7 +399,7 @@
         '<ul class="pc-mods" aria-hidden="true">' + p.modules.fr.map(function (m, k) { return '<li>' + bi({ fr: m, en: (p.modules.en || [])[k] || m }) + '</li>'; }).join('') + '</ul>' : '';
       return '<button class="pcard' + (p.feat ? ' feat' : '') + '" type="button" data-id="' + p.id + '" data-cats="' + p.cats.join(' ') + '">' +
         '<div class="pc-cover' + (mods ? ' mods' : '') + '">' + cover + mods + '</div><div class="pc-body"><div class="pc-top"><span class="pc-kind">' + bi(p.kind) + '</span><span class="pc-org">' + esc(p.org.name) + '</span>' + when + '</div>' +
-        '<h3 class="pc-title">' + bi(p.title) + '</h3><p class="pc-desc">' + bi(p.desc) + '</p><span class="pc-more"><span data-l="fr">Voir le détail</span><span data-l="en">View details</span> →</span></div></button>';
+        '<h3 class="pc-title">' + bi(p.title) + '</h3><p class="pc-desc">' + bi(p.desc) + '</p><span class="pc-more"><span data-l="fr">Voir le détail</span><span data-l="en">View details</span> →' + (demoOf(p) ? '<span class="pc-live">' + bi({ fr: 'Démo en ligne', en: 'Live demo' }) + '</span>' : '') + '</span></div></button>';
     }).join(''); applyFilter(); };
   if (grid) {
     window.__renderProjects();
@@ -427,7 +428,7 @@
       var li = function (arr) { return arr.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join(''); };
       var gallery = p.shots && p.shots.length ? '<div class="pm-h"><span data-l="fr">Captures d’écran</span><span data-l="en">Screenshots</span> · ' + p.shots.length + '</div><div class="pm-gallery">' +
         p.shots.map(function (s, k) { return '<button type="button" data-zoom="' + esc(abs(s)) + '" data-k="' + k + '"><img src="' + esc(abs(s)) + '" alt="' + esc(p.title.en) + ' – ' + (k + 1) + '" loading="lazy"></button>'; }).join('') + '</div>' : '';
-      var links = p.links.map(function (l) { return '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>'; }).join('');
+      var links = p.links.map(function (l) { var live = demoOf({ links: [l] }); return '<a class="btn' + (live ? ' btn-live' : '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + (live ? bi({ fr: l.label, en: 'Live demo' }) : esc(l.label)) + ' ↗</a>'; }).join('');
       pmBody.innerHTML = '<div class="pm-kind">' + bi(p.kind) + '</div><h3 class="pm-title" id="pmTitle">' + bi(p.title) + '</h3>' +
         '<p class="pm-org">' + (function () { var L = window.__logoOf && window.__logoOf(p.id, p.org.url, p.org.name); return L ? '<span class="pm-logo' + (L.wide ? ' wide' : '') + '"><img src="' + esc(abs(L.src)) + '" alt=""></span>' : ''; })() + (p.org.url ? '<a href="' + esc(p.org.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.org.name) + ' ↗</a>' : esc(p.org.name)) + '<span class="pm-when">' + bi(p.org.when) + '</span></p>' +
         '<div class="pm-grid"><div class="pm-box"><h4><span data-l="fr">Problème</span><span data-l="en">Problem</span></h4><p>' + bi(p.problem) + '</p></div>' +

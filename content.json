@@ -677,6 +677,10 @@
    ],
    "links": [
     {
+     "label": "Démo en ligne",
+     "url": "https://numida-demo.onrender.com"
+    },
+    {
      "label": "Code source",
      "url": "https://github.com/rachedchakchouk/numida"
     }
@@ -849,6 +853,10 @@
     "Google Calendar API"
    ],
    "links": [
+    {
+     "label": "Démo en ligne",
+     "url": "https://omori-demo.onrender.com"
+    },
     {
      "label": "Code source",
      "url": "https://github.com/rachedchakchouk/Omori"
@@ -1997,6 +2005,10 @@
     "ESLint"
    ],
    "links": [
+    {
+     "label": "Démo en ligne",
+     "url": "https://open-library-demo.onrender.com"
+    },
     {
      "label": "Code source",
      "url": "https://github.com/rachedchakchouk/open-library-explorer"
