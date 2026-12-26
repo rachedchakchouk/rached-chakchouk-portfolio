@@ -141,6 +141,17 @@ td.num { font-variant-numeric: tabular-nums; font-family: var(--mono); font-size
 .pill.on { background: color-mix(in srgb, var(--s2) 18%, transparent); color: var(--s2); }
 .up-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
 .up-field { display: grid; gap: 4px; font: 500 12px var(--mono); color: var(--muted); }
+.gh .hint { font-size: 14.5px; max-width: 75ch; }
+.gh .gh-url { flex: 1 1 320px; }
+.gh input { width: 100%; }
+.shots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 10px; }
+.shots li { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.shots img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.shots .row { padding: 6px; align-items: center; gap: 4px; }
+.shots b { flex: 1; font-size: 13px; font-weight: 500; }
+.drop { display: grid; place-items: center; text-align: center; gap: 4px; padding: 20px; border: 2px dashed var(--rule); border-radius: 12px; cursor: pointer; font-size: 14.5px; }
+.drop:hover, .drop.over, .drop:focus-within { border-color: var(--s1); }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .hint { font-size: 13px; color: var(--muted); margin: 10px 0; }
 .lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
 .lib figure { margin: 0; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--surface-2); }
@@ -265,6 +276,18 @@ td.num { font-variant-numeric: tabular-nums; font-family: var(--mono); font-size
       </div>
     </div>
     <div class="ed-note" id="edNote"></div>
+    <div class="card gh" id="ghBox" hidden>
+      <h2>Mettre un projet en ligne</h2>
+      <p class="hint">Importez un dépôt GitHub public : le titre, le résumé, les technologies et les liens se remplissent seuls. Ajoutez ensuite vos captures, puis cliquez « Publier ».</p>
+      <div class="up-row">
+        <label class="up-field gh-url" for="ghUrl">Dépôt GitHub <input id="ghUrl" type="text" list="ghList" placeholder="github.com/rachedchakchouk/mon-projet" autocomplete="off" spellcheck="false"></label>
+        <datalist id="ghList"></datalist>
+        <button class="btn primary" type="button" id="ghImport">Importer</button>
+        <button class="btn" type="button" id="ghBlank">Projet sans dépôt public</button>
+      </div>
+      <div id="ghMissing" hidden><p class="hint">Vos dépôts publics absents du portfolio :</p><div class="row" id="ghMissList"></div></div>
+      <p class="hint" id="ghMsg" role="status" aria-live="polite"></p>
+    </div>
     <div class="ed" id="ed">
       <div class="ed-list card"><div class="ed-list-head"><h2 id="edColTitle">—</h2><button class="btn" type="button" id="edAdd">+ Ajouter</button></div><ol id="edItems"></ol></div>
       <form class="ed-form card" id="edForm" novalidate></form>

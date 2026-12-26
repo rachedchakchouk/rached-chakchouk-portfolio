@@ -932,6 +932,89 @@
    "links": []
   },
   {
+   "id": "atelier",
+   "feat": true,
+   "cats": [
+    "fullstack",
+    "backend",
+    "devops"
+   ],
+   "mono": "Atelier",
+   "shots": [],
+   "kind": {
+    "fr": "Bureau Windows · Git · DevOps",
+    "en": "Windows desktop · Git · DevOps"
+   },
+   "title": {
+    "fr": "Atelier – lanceur, ports et dépôts Git dans une seule application",
+    "en": "Atelier – launcher, ports and Git repositories in one app"
+   },
+   "org": {
+    "name": "Projet personnel",
+    "url": "https://github.com/rachedchakchouk/atelier",
+    "when": {
+     "fr": "Nov. 2026",
+     "en": "Nov 2026"
+    }
+   },
+   "desc": {
+    "fr": "Application de bureau qui réunit trois outils du quotidien d'un développeur Java / Angular : lancer ses projets, gérer les ports réseau et travailler sur ses dépôts Git.",
+    "en": "Desktop application that brings together three everyday tools for a Java / Angular developer: launching projects, managing network ports and working on Git repositories."
+   },
+   "problem": {
+    "fr": "Un développeur jongle entre un terminal pour lancer ses services, un outil pour savoir quel processus occupe un port et un client Git.",
+    "en": "A developer juggles a terminal to start services, a tool to find which process holds a port, and a Git client."
+   },
+   "role": {
+    "fr": "Conception et développement du projet.",
+    "en": "Designed and developed the project."
+   },
+   "items": {
+    "fr": [
+     "Lanceur : détection des projets du poste, démarrage des applications Spring Boot et suivi des logs.",
+     "Ports : liste des ports en écoute et des connexions TCP, libération d'un port occupé.",
+     "Espace Git : clone, commit et merge, règles de message, commits programmés, token stocké chiffré.",
+     "DevOps : génération de Jenkinsfile et Quality Gate SonarQube."
+    ],
+    "en": [
+     "Launcher: detects local projects, starts Spring Boot applications and follows their logs.",
+     "Ports: lists listening ports and TCP connections, frees a port in use.",
+     "Git workspace: clone, commit and merge, message rules, scheduled commits, encrypted token storage.",
+     "DevOps: Jenkinsfile generation and SonarQube Quality Gate."
+    ]
+   },
+   "modules": {
+    "fr": [
+     "Lanceur",
+     "Ports",
+     "Espace Git",
+     "DevOps"
+    ],
+    "en": [
+     "Launcher",
+     "Ports",
+     "Git workspace",
+     "DevOps"
+    ]
+   },
+   "stack": [
+    "Java 17",
+    "Spring Boot 3.5",
+    "JPA",
+    "H2",
+    "Flyway",
+    "Angular",
+    "TypeScript",
+    "Electron"
+   ],
+   "links": [
+    {
+     "label": "GitHub",
+     "url": "https://github.com/rachedchakchouk/atelier"
+    }
+   ]
+  },
+  {
    "id": "gitdock",
    "feat": true,
    "cats": [

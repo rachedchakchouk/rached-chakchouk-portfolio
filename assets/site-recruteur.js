@@ -308,11 +308,11 @@
   var PROJECTS = CONTENT.projects || [];
   var grid = document.getElementById('projectGrid');
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function bi(o) { return '<span data-l="fr">' + esc(o.fr) + '</span><span data-l="en">' + esc(o.en) + '</span>'; }
+  function bi(o) { o = o || {}; return '<span data-l="fr">' + esc(o.fr || '') + '</span><span data-l="en">' + esc(o.en || o.fr || '') + '</span>'; }
   var curFilter = 'all';
   function applyFilter() { grid.querySelectorAll('.pcard').forEach(function (card) { card.hidden = !(curFilter === 'all' || card.getAttribute('data-cats').split(' ').indexOf(curFilter) > -1); }); limit(); fillRow(); showCount(); }
   /* Les premiers projets seulement ; un bouton affiche les autres */
-  var FIRST = 6, allShown = false, moreBtn = document.getElementById('projMore');
+  var FIRST = 10, allShown = false, moreBtn = document.getElementById('projMore');
   function limit() {
     if (!moreBtn) return;
     var on = [].slice.call(grid.querySelectorAll('.pcard')).filter(function (c) { return !c.hidden; }), rest = on.length - FIRST;

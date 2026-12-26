@@ -270,7 +270,7 @@
     profile: { title: 'Profil', single: true, fields: [['lead', 'bitext', 'Présentation (**gras** possible)'], ['now.role', 'bi', '« Actuellement » – intitulé'], ['now.company', 'text', 'Entreprise actuelle'], ['now.desc', 'bi', 'Description du poste actuel']].concat(STAT(0), STAT(1), STAT(2)) },
     experiences: Object.assign({ title: 'Expériences' }, JOB),
     internships: Object.assign({ title: 'Stages' }, JOB),
-    projects: { title: 'Projets', fields: [['title', 'bi', 'Titre'], ['id', 'text', 'Identifiant (minuscules, chiffres, tirets)'], ['kind', 'bi', 'Type (ex. SaaS · Facturation & stock)'], ['org.name', 'text', 'Entreprise / cadre'], ['org.url', 'url', 'Lien entreprise'], ['org.when', 'bi', 'Période'], ['desc', 'bitext', 'Résumé (carte)'], ['problem', 'bitext', 'Problème'], ['role', 'bitext', 'Mon rôle'], ['items', 'bilist', 'Réalisations (une par ligne)'], ['stack', 'list', 'Stack (séparée par des virgules)'], ['cats', 'cats', 'Filtres'], ['feat', 'bool', 'Grande carte'], ['mono', 'text', 'Texte de couverture (si pas de capture)'], ['shots', 'lines', 'Captures d’écran (une adresse par ligne, ex. /media/img-novia-1)'], ['links', 'links', 'Liens (« Libellé | adresse » par ligne)']],
+    projects: { title: 'Projets', fields: [['title', 'bi', 'Titre'], ['id', 'text', 'Identifiant (minuscules, chiffres, tirets)'], ['kind', 'bi', 'Type (ex. SaaS · Facturation & stock)'], ['org.name', 'text', 'Entreprise / cadre'], ['org.url', 'url', 'Lien entreprise'], ['org.when', 'bi', 'Période'], ['desc', 'bitext', 'Résumé (carte)'], ['problem', 'bitext', 'Problème'], ['role', 'bitext', 'Mon rôle'], ['items', 'bilist', 'Réalisations (une par ligne)'], ['stack', 'list', 'Stack (séparée par des virgules)'], ['cats', 'cats', 'Filtres'], ['feat', 'bool', 'Grande carte'], ['mono', 'text', 'Texte de couverture (si pas de capture)'], ['shots', 'shots', 'Captures d’écran (la première sert de couverture et s’affiche à l’accueil)'], ['links', 'links', 'Liens (« Libellé | adresse » par ligne, ex. Démo en ligne | https://…)']],
       label: function (x) { return B2(x.title) || x.id; },
       blank: function () { return { id: 'projet-' + Date.now().toString(36), feat: false, cats: ['fullstack'], mono: 'Projet', shots: [], kind: { fr: '', en: '' }, title: { fr: 'Nouveau projet', en: 'New project' }, org: { name: '', url: '', when: { fr: '', en: '' } }, desc: { fr: '', en: '' }, problem: { fr: '', en: '' }, role: { fr: '', en: '' }, items: { fr: [], en: [] }, stack: [], links: [] }; } },
     skills: { title: 'Compétences', fields: [['title', 'bi', 'Catégorie'], ['items', 'skills', 'Compétences (une par ligne · « * » devant = mise en avant · « fr: » / « en: » = une seule langue)']],
@@ -312,6 +312,8 @@
     var s = SCHEMAS[col], list = itemsOf();
     document.getElementById('edColTitle').textContent = s.title;
     document.getElementById('edAdd').hidden = !!s.single;
+    document.getElementById('ghBox').hidden = col !== 'projects';
+    if (col === 'projects') ghMissing();
     var ol = document.getElementById('edItems');
     ol.innerHTML = s.single ? '<li class="sel"><span class="it-title">Haut de page</span></li>' : list.map(function (it, i) {
       return '<li class="' + (i === sel ? 'sel' : '') + '"><button type="button" class="it-title" data-act="sel" data-i="' + i + '">' + esc(s.label(it) || '(sans titre)') + '</button>' +
@@ -365,6 +367,7 @@
       }
       if (type === 'bool') return '<div class="fld chk"><label for="' + id + '"><input type="checkbox" id="' + id + '" data-path="' + path + '" data-type="bool"' + (v ? ' checked' : '') + '> ' + esc(lab) + '</label></div>';
       if (type === 'cats') return '<div class="fld"><span>' + esc(lab) + '</span><div class="chk">' + ['erp', 'fullstack', 'backend', 'devops'].map(function (c) { return '<label><input type="checkbox" data-path="' + path + '" data-type="cats" value="' + c + '"' + ((v || []).indexOf(c) > -1 ? ' checked' : '') + '> ' + ({ erp: 'Métier', fullstack: 'Full Stack', backend: 'Backend', devops: 'DevOps' })[c] + '</label>'; }).join('') + '</div></div>';
+      if (type === 'shots') return '<div class="fld"><span>' + esc(lab) + '</span>' + shotsHtml(v || []) + '</div>';
       var big = type === 'lines' || type === 'links' || type === 'skills';
       return '<div class="fld"><label for="' + id + '"><span>' + esc(lab) + '</span></label>' + (big ? '<textarea id="' + id + '" data-path="' + path + '" data-type="' + type + '">' + esc(v || '') + '</textarea>' : '<input id="' + id + '" type="' + (type === 'number' ? 'number' : type === 'url' ? 'url' : 'text') + '" data-path="' + path + '" data-type="' + type + '" value="' + esc(v == null ? '' : v) + '">') + '</div>';
     }).join('');
@@ -380,11 +383,153 @@
     setDirty(true);
     if (!s.single) { var t = document.querySelector('#edItems li.sel .it-title'); if (t) t.textContent = s.label(it) || '(sans titre)'; }
   });
+  // ----- captures d'un projet : envoi direct, ordre, retrait -----
+  var MAX_SHOTS = 12;
+  function shotsHtml(v) {
+    return (v.length ? '<ol class="shots">' + v.map(function (u, i) {
+      var src = /^(https?:|\/)/.test(u) ? u : '/' + u;
+      return '<li><img src="' + esc(src) + '" alt="Capture ' + (i + 1) + '" loading="lazy"><div class="row"><b>' + (i ? i + 1 : 'Couverture') + '</b>' +
+        '<button type="button" class="ico-btn" data-shot="left" data-i="' + i + '" aria-label="Avancer la capture ' + (i + 1) + '"' + (i ? '' : ' disabled') + '>←</button>' +
+        '<button type="button" class="ico-btn" data-shot="right" data-i="' + i + '" aria-label="Reculer la capture ' + (i + 1) + '"' + (i < v.length - 1 ? '' : ' disabled') + '>→</button>' +
+        '<button type="button" class="ico-btn bad" data-shot="del" data-i="' + i + '" aria-label="Retirer la capture ' + (i + 1) + '">✕</button></div></li>';
+    }).join('') + '</ol>' : '') +
+      (v.length < MAX_SHOTS ? '<label class="drop" id="shotDrop"><span><strong>Ajouter des captures</strong></span><span class="hint" style="margin:0">Glissez vos images ici ou cliquez pour choisir. JPG, PNG ou WebP, ' + MAX_SHOTS + ' au maximum.</span><input type="file" id="shotFiles" accept="image/jpeg,image/png,image/webp" multiple></label>' : '');
+  }
+  function shrink(file) { // 1600 px de large au plus, en WebP : pages plus rapides
+    if (!window.createImageBitmap) return Promise.resolve(file);
+    return createImageBitmap(file).then(function (bm) {
+      var k = Math.min(1, 1600 / bm.width), c = document.createElement('canvas');
+      c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      return new Promise(function (ok) { c.toBlob(function (b) { ok(b && b.type === 'image/webp' && b.size < file.size ? new File([b], file.name.replace(/\.\w+$/, '') + '.webp', { type: 'image/webp' }) : file); }, 'image/webp', .86); });
+    }).catch(function () { return file; });
+  }
+  var sending = false;
+  function addShots(files) {
+    var it = itemsOf()[sel]; if (col !== 'projects' || !it || sending) return;
+    var room = MAX_SHOTS - (it.shots = it.shots || []).length;
+    var list = [].filter.call(files, function (f) { return /^image\/(jpeg|png|webp)$/.test(f.type); });
+    if (!list.length) { toast('Choisissez des images JPG, PNG ou WebP.'); return; }
+    if (list.length > room) toast('Seules les ' + room + ' premières images sont ajoutées (' + MAX_SHOTS + ' au maximum).');
+    list = list.slice(0, room); sending = true;
+    var stamp = Date.now().toString(36), slug = String(it.id || 'projet').replace(/[^a-z0-9-]/g, '').slice(0, 26), done = 0, drop = document.querySelector('#shotDrop strong');
+    list.reduce(function (p, f, n) {
+      return p.then(function () {
+        if (drop) drop.textContent = 'Envoi ' + (n + 1) + ' / ' + list.length + '…';
+        var name = 'img-' + slug + '-' + stamp + n;
+        return shrink(f).then(function (g) { return upload(name, g, 3); }).then(function () { it.shots.push('/media/' + name); done++; });
+      });
+    }, Promise.resolve()).catch(fail).then(function () {
+      sending = false;
+      if (done) { setDirty(true); toast(done + (done > 1 ? ' captures ajoutées' : ' capture ajoutée') + ' : cliquez « Publier » pour les afficher.'); }
+      renderForm();
+    });
+  }
+  var edForm = document.getElementById('edForm');
+  edForm.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-shot]'); if (!b) return;
+    if (sending) { toast('Attendez la fin de l’envoi.'); return; }
+    var i = +b.getAttribute('data-i'), a = itemsOf()[sel].shots, act = b.getAttribute('data-shot');
+    if (act === 'del') a.splice(i, 1); else { var j = act === 'left' ? i - 1 : i + 1; a.splice(j, 0, a.splice(i, 1)[0]); }
+    setDirty(true); renderForm();
+  });
+  edForm.addEventListener('change', function (e) { if (e.target.id === 'shotFiles') addShots(e.target.files); });
+  ['dragover', 'dragleave', 'drop'].forEach(function (n) {
+    edForm.addEventListener(n, function (e) {
+      var d = e.target.closest && e.target.closest('#shotDrop'); if (!d) return;
+      e.preventDefault(); d.classList.toggle('over', n === 'dragover');
+      if (n === 'drop') addShots(e.dataTransfer.files);
+    });
+  });
+
+  // ----- import d'un dépôt GitHub public -----
+  var GH_USER = 'rachedchakchouk', ghRepos = null;
+  function gh(path, raw) {
+    return fetch('https://api.github.com' + path, { headers: { Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' } }).then(function (r) {
+      if (r.status === 404) throw new Error('Dépôt introuvable ou privé. Utilisez « Projet sans dépôt public » et remplissez la fiche.');
+      if (r.status === 403 || r.status === 429) throw new Error('GitHub limite le nombre de demandes. Réessayez dans une heure.');
+      if (!r.ok) throw new Error('GitHub ne répond pas (erreur ' + r.status + '). Réessayez.');
+      return raw ? r.text() : r.json();
+    }, function () { throw new Error('GitHub est injoignable. Vérifiez votre connexion.'); });
+  }
+  function ghMsg(t) { document.getElementById('ghMsg').textContent = t || ''; }
+  function norm(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function known(repo) { // déjà présent : même lien GitHub ou même nom
+    var n = norm(repo.name), all = JSON.stringify(work.projects || []).toLowerCase();
+    return new RegExp('github\\.com/' + repo.full_name.toLowerCase().replace(/[.]/g, '\\.') + '(?![\\w.-])').test(all) || (work.projects || []).some(function (p) { return norm(p.id) === n || norm(String(B2(p.title)).split(/\s[–—-]\s/)[0]) === n; });
+  }
+  function ghMissing() {
+    var draw = function () {
+      if (!work || !ghRepos) return;
+      var miss = ghRepos.filter(function (r) { return !r.fork && !r.archived && r.name.toLowerCase() !== GH_USER && !known(r); });
+      document.getElementById('ghMissing').hidden = !miss.length;
+      document.getElementById('ghMissList').innerHTML = miss.map(function (r) { return '<button type="button" class="btn" data-repo="' + esc(r.full_name) + '">' + esc(r.name) + '</button>'; }).join('');
+      document.getElementById('ghList').innerHTML = ghRepos.map(function (r) { return '<option value="' + esc(r.full_name) + '">'; }).join('');
+    };
+    if (ghRepos) return draw();
+    gh('/users/' + GH_USER + '/repos?per_page=100&sort=pushed').then(function (l) { ghRepos = l; draw(); }).catch(function () {});
+  }
+  function firstText(md) { // premier vrai paragraphe du README
+    var ps = String(md || '').replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').split(/\n\s*\n/);
+    for (var i = 0; i < ps.length; i++) {
+      var t = ps[i].trim();
+      if (!t || /^(#|\||[-*] |\d+\. |-{3,}|!\[|\[!)/.test(t)) continue;
+      t = t.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`>]/g, '').replace(/\s+/g, ' ').trim();
+      if (t.length >= 40) return t.slice(0, 400);
+    }
+    return '';
+  }
+  var TECH = [['Java 21', /java\s*21/i], ['Java 17', /java\s*17/i], ['Spring Boot 3', /spring boot\s*3/i], ['Spring Boot', /spring[ -]?boot/i], ['Angular', /angular/i], ['React', /\breact\b/i], ['Next.js', /next\.?js/i], ['TypeScript', /typescript/i], ['PostgreSQL', /postgres/i], ['MySQL', /mysql/i], ['MongoDB', /mongo/i], ['Docker', /docker/i], ['Jenkins', /jenkins/i], ['SonarQube', /sonar/i], ['Electron', /electron/i], ['Liquibase', /liquibase/i], ['Flyway', /flyway/i], ['GitHub Actions', /github actions/i]];
+  function stackOf(langs, text) {
+    var out = TECH.filter(function (t) { return t[1].test(text); }).map(function (t) { return t[0]; });
+    if (out.indexOf('Spring Boot 3') > -1) out = out.filter(function (x) { return x !== 'Spring Boot'; });
+    Object.keys(langs || {}).slice(0, 5).forEach(function (l) { if (!out.some(function (x) { return x.split(' ')[0] === l; })) out.push(l); });
+    return out.slice(0, 12);
+  }
+  function addProject(p) {
+    work.projects = work.projects || []; work.projects.unshift(p); sel = 0; setDirty(true); renderEditor();
+    document.getElementById('ed').scrollIntoView({ block: 'start' });
+    var f = document.querySelector('#edForm input'); if (f) f.focus({ preventScroll: true });
+  }
+  function freeId(name) {
+    var base = String(name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 34) || 'projet', id = base, n = 2;
+    while ((work.projects || []).some(function (p) { return p.id === id; })) id = base + '-' + n++;
+    return id;
+  }
+  function importRepo(v) {
+    var m = String(v || '').trim().replace(/\.git$/, '').match(/^(?:https?:\/\/)?(?:www\.)?(?:github\.com\/)?([\w.-]+)\/([\w.-]+)\/?$/) || (/^[\w.-]+$/.test(String(v).trim()) ? [0, GH_USER, String(v).trim()] : null);
+    if (!m) { ghMsg('Collez une adresse de dépôt, par exemple github.com/' + GH_USER + '/mon-projet.'); return; }
+    if (!work) return;
+    var path = '/repos/' + m[1] + '/' + m[2], btn = document.getElementById('ghImport');
+    btn.disabled = true; ghMsg('Import en cours…');
+    gh(path).then(function (r) {
+      if (known(r)) throw new Error('« ' + r.name + ' » est déjà dans vos projets.');
+      return Promise.all([gh(path + '/languages').catch(function () { return {}; }), gh(path + '/readme', true).catch(function () { return ''; })]).then(function (x) {
+        var p = SCHEMAS.projects.blank(), name = r.name.replace(/[-_]+/g, ' ').trim(), desc = r.description || firstText(x[1]);
+        name = name.charAt(0).toUpperCase() + name.slice(1);
+        var stack = stackOf(x[0], [r.description, (r.topics || []).join(' '), x[1]].join(' ')), all = stack.join(' ');
+        var year = String(new Date(r.created_at).getFullYear()), last = String(new Date(r.pushed_at).getFullYear()), when = year === last ? year : year + ' – ' + last;
+        p.id = freeId(r.name); p.mono = name; p.title = { fr: name, en: name }; p.desc = { fr: desc, en: '' };
+        p.org = { name: 'Projet personnel', url: r.html_url, when: { fr: when, en: when } }; p.stack = stack;
+        p.cats = [/Java|Spring|Node/.test(all) && /Angular|React|Next|TypeScript/.test(all) ? 'fullstack' : '', /Java \d|Java$|Java |Spring|Node/.test(all) ? 'backend' : '', /Docker|Jenkins|Actions/.test(all) ? 'devops' : ''].filter(Boolean);
+        if (!p.cats.length) p.cats = ['fullstack'];
+        p.links = [{ label: 'GitHub', url: r.html_url }]; if (/^https?:\/\//.test(r.homepage || '')) p.links.unshift({ label: 'Démo en ligne', url: r.homepage });
+        addProject(p); document.getElementById('ghUrl').value = '';
+        ghMsg('« ' + name + ' » est importé en tête de liste, pas encore publié. Relisez la fiche, complétez l’anglais et ajoutez des captures.');
+      });
+    }).catch(function (e) { ghMsg(e.message); }).then(function () { btn.disabled = false; });
+  }
+  document.getElementById('ghImport').addEventListener('click', function () { importRepo(document.getElementById('ghUrl').value); });
+  document.getElementById('ghUrl').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); importRepo(this.value); } });
+  document.getElementById('ghMissList').addEventListener('click', function (e) { var b = e.target.closest('[data-repo]'); if (b) importRepo(b.getAttribute('data-repo')); });
+  document.getElementById('ghBlank').addEventListener('click', function () { if (work) { addProject(SCHEMAS.projects.blank()); ghMsg(''); } });
+
   document.getElementById('edForm').addEventListener('change', function (e) { if (e.target.type === 'checkbox') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
   document.getElementById('edForm').addEventListener('submit', function (e) { e.preventDefault(); });
   document.getElementById('edUndo').addEventListener('click', function () { if (!saved) return; work = clone(saved); setDirty(false); sel = 0; renderEditor(); toast('Modifications annulées.'); });
   document.getElementById('edSave').addEventListener('click', function () {
     if (!work) return;
+    if (sending) { toast('Attendez la fin de l’envoi des captures.'); return; }
     var ids = (work.projects || []).map(function (p) { return p.id; });
     var bad = ids.filter(function (id, i) { return !/^[a-z0-9-]{1,40}$/.test(id || '') || ids.indexOf(id) !== i; });
     if (bad.length) { toast('Identifiant de projet invalide ou en double : « ' + bad[0] + ' ».'); return; }

@@ -314,7 +314,7 @@
   var PROJECTS = CONTENT.projects || [];
   var grid = document.getElementById('projectGrid');
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function bi(o) { return '<span data-l="fr">' + esc(o.fr) + '</span><span data-l="en">' + esc(o.en) + '</span>'; }
+  function bi(o) { o = o || {}; return '<span data-l="fr">' + esc(o.fr || '') + '</span><span data-l="en">' + esc(o.en || o.fr || '') + '</span>'; }
   var curFilter = 'all';
   function applyFilter() { grid.querySelectorAll('.pcard').forEach(function (card) { card.hidden = !(curFilter === 'all' || card.getAttribute('data-cats').split(' ').indexOf(curFilter) > -1); }); fillRow(); showCount(); }
   /* Tri et affichage choisis par le visiteur, mémorisés dans son navigateur.
