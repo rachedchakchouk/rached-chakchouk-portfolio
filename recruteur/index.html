@@ -546,6 +546,13 @@ h3 { font-size: 21px; font-weight: 700; }
 .btn-live, .btn-live:hover { background: var(--sun); border-color: var(--sun); color: var(--ink); }
 .fchip { border-radius: 8px; font-size: 15px; min-height: 42px; }
 .seg, .seg-b, .v-btn { border-radius: 8px; }
+.dm-note { margin: 0 0 20px; max-width: 70ch; color: var(--muted); font-size: 17px; }
+.dm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; }
+.dm { display: block; color: var(--fg); font-weight: 700; font-size: 18px; text-decoration: none; }
+.dm img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: 10px; background: var(--cobalt); }
+.dm:hover span { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) { .dm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dm-grid { grid-template-columns: minmax(0, 1fr); } }
 .pf-more { margin: 22px auto 0; display: flex; }
 .contact-band { background: var(--cobalt); border-radius: var(--r); }
 .contact-band p { color: #fff; font-size: 19px; }
@@ -582,6 +589,7 @@ footer { font-size: 15px; }
       <a class="brand" href="#top">Rached Chakchouk</a>
       <nav class="links" id="navLinks" aria-label="Sections">
         <a href="#experience"><span data-l="fr">Expérience</span><span data-l="en">Experience</span></a>
+        <a href="#demos"><span data-l="fr">Démos</span><span data-l="en">Demos</span></a>
         <a href="#projects"><span data-l="fr">Projets</span><span data-l="en">Projects</span></a>
         <a href="#skills"><span data-l="fr">Compétences</span><span data-l="en">Skills</span></a>
         <a href="#education"><span data-l="fr">Formation</span><span data-l="en">Education</span></a>
@@ -649,6 +657,12 @@ footer { font-size: 15px; }
   </section>
 
 
+
+  <section id="demos" hidden>
+    <div class="sec-head"><h2><span data-l="fr">Démos à essayer</span><span data-l="en">Live demos</span></h2></div>
+    <p class="dm-note"><span data-l="fr">Données et comptes fictifs, affichés dans chaque application. Le premier chargement peut prendre environ une minute.</span><span data-l="en">Sample data and accounts, shown inside each app. The first load can take about a minute.</span></p>
+    <div class="dm-grid" id="demoGrid"></div>
+  </section>
 
   <section id="projects">
     <div class="sec-head"><h2><span data-l="fr">Projets</span><span data-l="en">Projects</span></h2></div>

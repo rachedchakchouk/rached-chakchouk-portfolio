@@ -303,6 +303,16 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bi(o) { o = o || {}; return '<span data-l="fr">' + esc(o.fr || '') + '</span><span data-l="en">' + esc(o.en || o.fr || '') + '</span>'; }
   function demoOf(p) { return (p.links || []).filter(function (l) { return /^(démo|demo|live)/i.test(l.label || ''); })[0]; }
+  /* Une vignette par démo en ligne ; sans vignette dédiée, la première capture du projet la remplace */
+  function renderDemos() {
+    var box = document.getElementById('demoGrid'), list = PROJECTS.filter(demoOf); if (!box) return;
+    document.getElementById('demos').hidden = !list.length;
+    box.innerHTML = list.map(function (p) {
+      var short = function (t) { return String(t || '').split(' – ')[0]; }, t = p.title || {}, fr = short(t.fr), en = short(t.en || t.fr);
+      return '<a class="dm" href="' + esc(demoOf(p).url) + '" target="_blank" rel="noopener noreferrer"><img src="/projects/vignette-' + esc(p.id) + '.jpg" width="1200" height="630" alt="" loading="lazy" data-alt="' + esc(p.shots && p.shots[0] ? abs(p.shots[0]) : '') + '">' + bi({ fr: 'Essayer ' + fr + ' ↗', en: 'Try ' + en + ' ↗' }) + '</a>';
+    }).join('');
+    box.querySelectorAll('img').forEach(function (i) { i.addEventListener('error', function () { var a = i.getAttribute('data-alt'); i.removeAttribute('data-alt'); if (a) i.src = a; }); });
+  }
   var curFilter = 'all';
   function applyFilter() { grid.querySelectorAll('.pcard').forEach(function (card) { card.hidden = !(curFilter === 'all' || card.getAttribute('data-cats').split(' ').indexOf(curFilter) > -1); }); limit(); fillRow(); showCount(); }
   /* Les premiers projets seulement ; un bouton affiche les autres */
@@ -389,7 +399,7 @@
     });
   }
   window.addEventListener('resize', function () { clearTimeout(fillRow.t); fillRow.t = setTimeout(fillRow, 150); });
-  window.__renderProjects = function () { if (!grid) return; PROJECTS = CONTENT.projects || []; grid.classList.toggle('as-list', curView === 'list'); grid.innerHTML = sortProjects(PROJECTS).map(function (p) {
+  window.__renderProjects = function () { if (!grid) return; PROJECTS = CONTENT.projects || []; renderDemos(); grid.classList.toggle('as-list', curView === 'list'); grid.innerHTML = sortProjects(PROJECTS).map(function (p) {
       var PL = window.__logoOf ? window.__logoOf(p.id, p.org.url, p.org.name) : null;
       var w = p.org.when || {}, when = w.fr || w.en ? '<span class="pc-when">' + bi({ fr: w.fr || w.en, en: w.en || w.fr }) + '</span>' : '';
       var gh = !PL && /github/i.test(p.org.name + ' ' + p.org.url);
