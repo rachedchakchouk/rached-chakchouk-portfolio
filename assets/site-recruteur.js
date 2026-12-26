@@ -88,6 +88,7 @@
       return '<li>' + B(l.name) + '<span>' + B(l.level) + '</span></li>';
     }).join('');
     if (window.__renderProjects) window.__renderProjects();
+    if (window.__heroProjects) window.__heroProjects();
   }
   renderContent();
   // photo publiée depuis le tableau de bord ; copie du dépôt si elle est indisponible
@@ -171,6 +172,56 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     ['top', 'experience', 'projects', 'skills', 'education', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
+
+  /* Projets de l'accueil : tous les projets du contenu (tableau de bord) qui ont une capture, dans leur ordre.
+     La fenêtre de derrière annonce le projet suivant. Pause au survol, au clavier, onglet masqué ou fenêtre ouverte. */
+  (function () {
+    var show = document.getElementById('heroShow'), ctl = document.getElementById('heroCtl');
+    if (!show || !ctl) return;
+    var front = show.querySelector('.win-b'), back = show.querySelector('.win-a'), pause = document.getElementById('heroPause'), pos = document.getElementById('heroPos');
+    var START = [front.getAttribute('data-proj'), back.getAttribute('data-proj')];
+    var list = [], k = 0, hold = false, ticket = 0, last = Date.now();
+    var stopped = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function fill(w, p, anim) {
+      w.setAttribute('data-proj', p.id);
+      w.querySelector('b').innerHTML = B(p.title);
+      var im = w.querySelector('img'), src = abs(p.shots[0]);
+      if (im.getAttribute('src') !== src) im.src = src;
+      if (anim) { w.classList.remove('swap'); void w.offsetWidth; w.classList.add('swap'); }
+    }
+    function go(n, anim) {
+      if (!list.length) return;
+      k = (n + list.length) % list.length; last = Date.now();
+      var a = list[k], b = list[(k + 1) % list.length], t = ++ticket, left = 2;
+      // on attend les deux images avant de changer : jamais de fenêtre vide
+      function ready() { if (--left || t !== ticket) return; fill(front, a, anim); fill(back, b, anim); pos.textContent = (k + 1) + ' / ' + list.length; }
+      [a, b].forEach(function (p) { var i = new Image(); i.onload = i.onerror = ready; i.src = abs(p.shots[0]); });
+    }
+    window.__heroProjects = function () {
+      var all = (CONTENT.projects || []).filter(function (p) { return p && p.title && p.shots && p.shots.length; });
+      var cur = list.length ? list[k].id : START[0];
+      var first = START.map(function (id) { return all.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean);
+      list = first.concat(all.filter(function (p) { return first.indexOf(p) < 0; }));
+      show.querySelectorAll('.win').forEach(function (w) { w.hidden = !list.length; });
+      ctl.hidden = list.length < 2;
+      var i = 0; list.forEach(function (p, j) { if (p.id === cur) i = j; });
+      go(i, false);
+    };
+    function state() {
+      var en = root.getAttribute('data-lang') === 'en';
+      pause.classList.toggle('paused', stopped);
+      pause.setAttribute('aria-label', stopped ? (en ? 'Play' : 'Lancer le défilement') : (en ? 'Pause' : 'Mettre en pause'));
+    }
+    pause.addEventListener('click', function () { stopped = !stopped; last = Date.now(); state(); });
+    ctl.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { go(k + +b.getAttribute('data-step'), true); }); });
+    show.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold = true; });
+    show.addEventListener('pointerleave', function () { hold = false; last = Date.now(); });
+    setInterval(function () {
+      if (stopped || hold || document.hidden || document.body.classList.contains('noscroll') || document.body.classList.contains('past-hero') || show.querySelector('.win:focus-visible')) { last = Date.now(); return; }
+      if (Date.now() - last >= 4000) go(k + 1, true);
+    }, 250);
+    state(); window.__heroProjects();
+  })();
 
   // le bouton CV rejoint la barre dès que l'accueil n'est plus visible
   var hero = document.querySelector('.hero');
