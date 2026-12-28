@@ -102,6 +102,12 @@ body{padding-bottom:96px}
 .empty td{text-align:center}
 }
 .vbadge{display:inline-flex;align-items:center;margin-left:8px;padding:1px 8px;border-radius:999px;font:600 11px var(--body);color:var(--accent-2);background:color-mix(in srgb,var(--accent-2) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent-2) 35%,transparent);vertical-align:1px;white-space:nowrap}
+.st{font-size:12px;margin-top:6px;line-height:1.4;padding-left:14px;position:relative;color:var(--muted)}
+.st::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.st-ok::before{background:#22a06b}.st-nj::before{background:var(--accent)}.st-pa::before{background:#d99a1c}.st-ko::before{background:#d64545}.st-na::before{background:transparent;border:1px solid var(--muted);box-sizing:border-box}
+.of{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.of a{font-size:12.5px;line-height:1.35;color:var(--accent-2);font-weight:500}
+td:nth-child(5){min-width:230px}
 </style>
 </head>
 <body>
@@ -109,7 +115,7 @@ body{padding-bottom:96px}
 <header>
 <div class="topbar"><a class="back" href="/">← Retour au portfolio</a><span class="sp"></span><button class="tbtn" id="themeBtn" type="button" aria-label="Thème clair / sombre">◐</button></div>
 <h1>Offshore IT <span class="grad">en Tunisie</span></h1>
-<p class="sub">Sociétés IT offshore et nearshore présentes en Tunisie, avec leur secteur, leur localisation, leur page LinkedIn, leur page carrières et leur site. « À vérifier » indique une information non confirmée en ligne ; le badge « ✓ Vérifiée » signale une fiche comparée au site officiel ou à la page LinkedIn. Le lien « RH » ouvre LinkedIn sur les recruteurs et RH de la société (connexion LinkedIn requise).</p>
+<p class="sub">Sociétés IT offshore et nearshore présentes en Tunisie, avec leur secteur, leur localisation, leur page LinkedIn, leur page carrières et leur site. « À vérifier » indique une information non confirmée en ligne ; le badge « ✓ Vérifiée » signale une fiche comparée au site officiel ou à la page LinkedIn. Le lien « RH Tunisie » ouvre LinkedIn sur les employés de la société en fonction RH et basés en Tunisie (connexion LinkedIn requise). Sites et pages carrières testés le 28/12/2026.</p>
 </header>
 <div class="stats" id="stats"></div>
 <div class="bar">
@@ -117,9 +123,11 @@ body{padding-bottom:96px}
 <select id="city" aria-label="Ville"></select>
 <select id="orig" aria-label="Origine"></select>
 <label><input id="jobs" type="checkbox"> Page carrières connue</label>
+<label><input id="jok" type="checkbox"> Page carrières fonctionnelle</label>
+<label><input id="java" type="checkbox"> Offres Java / Angular</label>
 <label><input id="ver" type="checkbox"> Vérifiées uniquement</label>
 <label>Par page <select id="ps" aria-label="Sociétés par page"><option>25</option><option>50</option><option>100</option></select></label>
-<select id="sort" aria-label="Trier par"><option value="n:1">Trier : Société A→Z</option><option value="n:-1">Trier : Société Z→A</option><option value="og:1">Trier : Origine</option><option value="s:1">Trier : Secteur</option><option value="c:1">Trier : Localisation</option><option value="" hidden>Trier…</option></select>
+<select id="sort" aria-label="Trier par"><option value="n:1">Trier : Société A→Z</option><option value="n:-1">Trier : Société Z→A</option><option value="p:1">Trier : Pertinence Java / Angular</option><option value="og:1">Trier : Origine</option><option value="s:1">Trier : Secteur</option><option value="c:1">Trier : Localisation</option><option value="" hidden>Trier…</option></select>
 <span class="count" id="count" role="status" aria-live="polite"></span>
 <button type="button" class="rbtn" id="reset" hidden>Réinitialiser</button>
 </div>
